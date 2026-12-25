@@ -46,10 +46,12 @@ An entry moves from `provisional` to `promoted` under
 
 ## Scope discipline (review gates, not preferences)
 
-1. **Semantics only.** This registry never records algorithms, digest
-   contexts, or canonicalization profiles — that is Home-1's registry, in
-   `scitt-payload-binding`. A PR that adds mechanical content belongs there,
-   not here.
+1. **Semantics only.** Cite, never restate, mechanical content from its
+   owner: canonicalization algorithms and tokens from
+   `scitt-payload-binding`'s Canonicalization Algorithm Registry;
+   artifact-type and digest-context declarations from the profile that owns
+   them under CPB-04, not from `scitt-payload-binding` (see
+   `REGISTRATION-POLICY.md` and `README.md` "Two registry homes").
 2. **Product-free.** This registry carries composition and semantic
    vocabulary only — nothing tenant-specific, billing-specific, or internal
    to a downstream product.
