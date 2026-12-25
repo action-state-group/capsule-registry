@@ -4,9 +4,11 @@
 
 This repository is a public list of what the fields and conventions in Agent
 Action Capsule records mean, such as action types, outcomes and purpose labels.
-Anyone may propose an entry by opening a pull request against
-[`REGISTRY.md`](REGISTRY.md) ([`CONTRIBUTING.md`](CONTRIBUTING.md#how-an-entry-is-proposed)),
-and the Registry Editor rules on each entry under
+Registration is not open yet: the registry has no entries and does not yet
+accept them. Once it opens, anyone will propose an entry by opening a pull
+request against [`REGISTRY.md`](REGISTRY.md)
+([`CONTRIBUTING.md`](CONTRIBUTING.md#how-an-entry-is-proposed)), and the
+Registry Editor will rule on each entry under
 [`REGISTRATION-POLICY.md`](REGISTRATION-POLICY.md).
 
 **capsule-registry** is the composition/semantics registry for the Agent

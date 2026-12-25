@@ -19,13 +19,20 @@ CONTRIBUTING.md, "Before every push", names the steps it does not run.
 ## Rules
 
 - Sign off every commit (`git commit -s`).
-- This repository is public. The neutrality check scans every pull request
-  against a term list held in a repository secret; never add that list here.
+- This repository is public. The neutrality check scans pull requests from
+  branches of this repository against a term list held in a repository
+  secret; never add that list here. A pull request from a fork is not
+  scanned: `neutrality.yml` fails before the scan, because the secret is not
+  available to it, and a maintainer re-homes the change to a branch of this
+  repository after reading the diff.
   leak-lint (`.github/leak_lint.py`) refuses internal ids, paths and
   coordination vocabulary in the committed tree.
-- Semantics only. Algorithms, digest contexts and canonicalization profiles
-  belong to scitt-payload-binding; cite its entry, never restate it
-  (CONTRIBUTING.md, "Scope discipline").
+- Semantics only. Cite, never restate, mechanical content from its owner:
+  canonicalization algorithms and tokens from scitt-payload-binding's
+  Canonicalization Algorithm Registry; artifact-type and digest-context
+  declarations from the profile that owns them under CPB-04, not from
+  scitt-payload-binding (README.md, "Two registry homes";
+  REGISTRATION-POLICY.md, "Scope").
 - One entry, one ruling. A pull request that proposes several entries gets a
   separate promotion ruling for each (REGISTRATION-POLICY.md, "Entry
   lifecycle").
