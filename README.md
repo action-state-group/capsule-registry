@@ -2,6 +2,13 @@
 
 *An Action State Group project.*
 
+This repository is a public list of what the fields and conventions in Agent
+Action Capsule records mean, such as action types, outcomes and purpose labels.
+Anyone may propose an entry by opening a pull request against
+[`REGISTRY.md`](REGISTRY.md) ([`CONTRIBUTING.md`](CONTRIBUTING.md#how-an-entry-is-proposed)),
+and the Registry Editor rules on each entry under
+[`REGISTRATION-POLICY.md`](REGISTRATION-POLICY.md).
+
 **capsule-registry** is the composition/semantics registry for the Agent
 Action Capsule (AAC) ecosystem — the record of what capsule fields and
 conventions *mean*, as opposed to how they are canonicalized and digested.
@@ -11,6 +18,20 @@ conventions *mean*, as opposed to how they are canonicalized and digested.
 > arrive by per-entry ruling under [`REGISTRATION-POLICY.md`](REGISTRATION-POLICY.md),
 > not on a schedule. Nothing here should be read as the registry already
 > operating — it isn't, until its first entry is promoted.
+
+## Part of Agent Action Capsule
+
+Six repositories carry Agent Action Capsule. This registry is not one of
+them; it records what their fields and conventions mean.
+
+| Repository | Use it when |
+|---|---|
+| [capsule-evidence](https://github.com/action-state-group/capsule-evidence) (start here) | **RECORD, ASK, SHOW.** You run an agent and want a capsule for each action it takes, sealed through a hook in its harness ([adapters for agent frameworks](https://github.com/action-state-group/capsule-evidence/tree/main/docs/adapters)), or you need to answer another party's request for records. |
+| [agent-action-capsule](https://github.com/action-state-group/agent-action-capsule) | **ASK, VERIFY.** You check capsules someone else made, ask another party for records, or implement the format yourself: verifiers in Python, TypeScript, Go and Rust, and the conformance vectors. |
+| [checkpointed-local-log](https://github.com/action-state-group/checkpointed-local-log) | **VERIFY.** Lower-level plumbing: use it directly only when you build your own log layer. An append-only log whose signed checkpoints witnesses check; capsule-evidence already uses it. |
+| [scitt-cose](https://github.com/action-state-group/scitt-cose) | **VERIFY, SHOW.** Lower-level plumbing: use it directly only when you build your own receipt layer. A transparency log's receipt that a record is included in it: a COSE Receipt (RFC 9942), as used in SCITT (RFC 9943), and a viewer for the records. |
+| [scitt-payload-binding](https://github.com/action-state-group/scitt-payload-binding) | **VERIFY.** Lower-level plumbing: use it directly only when you build your own canonicalization layer. A record declares which canonicalization produced its digest, so anyone holding the content can recompute it. |
+| [capsule-anchor](https://github.com/action-state-group/capsule-anchor) | **VERIFY.** You want to run your own Transparency Service that witnesses checkpoints. Optional: anyone can run it, and using it is not required. |
 
 ## Two registry homes, split by layer
 
